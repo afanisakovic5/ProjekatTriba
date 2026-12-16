@@ -51,7 +51,7 @@ def unesi_trougao(matrica: list[list[int]]) -> Trougao:
     while True:
         tacke: list[Tacka] = []
         for oznaka in ("A", "B", "C"):
-            while True:
+            while True:#qwq
                 try:#unosi string koji razdvaja preko razmaka i pretvara u int preko ovog djela map ispred zareza
                     x, y = map(int, input(f"Unesite koordinate tačke {oznaka} (x y): ").split())
                 except ValueError:
