@@ -116,26 +116,7 @@ def potez_protivnika(matrica: list[list[int]]) -> Trougao | None:
         a, b, c = random.sample(slobodne, 3)
         if not su_kolinearne(a, b, c):
             return primijeni_trougao(matrica, a, b, c)
-def potez_protivnika(matrica: list[list[int]]) -> Trougao | None:
-    """Nasumično bira 3 slobodne nekolinearne tačke i upisuje 0 duž stranica."""
-    slobodne: list[Tacka] = [
-        Tacka(i, j)
-        for i, red in enumerate(matrica)
-        for j, val in enumerate(red)
-        if val == 1
-    ]
 
-    trojke = list(combinations(slobodne, 3))
-    random.shuffle(trojke)
-
-    for a, b, c in trojke:
-        if not su_kolinearne(a, b, c):
-            sve_tacke = tacke_na_duzi(a, b) + tacke_na_duzi(b, c) + tacke_na_duzi(c, a)
-            for t in sve_tacke:
-                matrica[t.x][t.y] = 0
-            return Trougao(a, b, c)
-
-    return None
 if __name__ == "__main__":
     matrica = [[1] * 20 for _ in range(20)]
 
